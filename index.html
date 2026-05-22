@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VRAI — Real beauty. Verified.</title>
+<meta name="description" content="VRAI is India's first beauty product authentication platform. Protect your brand. Empower your customers." />
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* Landing-specific styles */
+  .hero {
+    min-height: 100vh;
+    padding: 180px 0 100px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(180deg, var(--bg) 0%, var(--green-faint) 100%);
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .hero h1 {
+    font-size: clamp(44px, 6vw, 84px);
+    margin-bottom: 28px;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+  }
+  .hero h1 .accent {
+    font-weight: 300;
+    color: var(--green);
+    display: block;
+  }
+  .hero-sub {
+    font-size: 18px;
+    color: var(--ink-soft);
+    max-width: 500px;
+    margin-bottom: 40px;
+    line-height: 1.6;
+  }
+  .hero-cta {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+  .hero-trust {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    color: var(--gray);
+    font-size: 13px;
+  }
+  .trust-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--green-bright);
+    box-shadow: 0 0 12px var(--green-bright);
+  }
+
+  /* Hero visual — leaf + product card */
+  .hero-visual {
+    position: relative;
+    aspect-ratio: 1;
+    max-width: 540px;
+    margin-left: auto;
+  }
+  .leaf-bg {
+    position: absolute;
+    inset: 0;
+    background: var(--white);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    box-shadow:
+      0 40px 80px -20px rgba(15, 41, 24, 0.15),
+      inset 0 0 0 1px var(--line);
+    overflow: hidden;
+  }
+  .leaf-bg::after {
+    content: '';
+    position: absolute;
+    top: -20%;
+    right: -20%;
+    width: 70%;
+    height: 70%;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--green-soft) 0%, transparent 70%);
+  }
+  .product-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 58%;
+    aspect-ratio: 1/1.55;
+    background: linear-gradient(180deg, #F4F8F2 0%, #E5EFE5 100%);
+    border-radius: 10px;
+    box-shadow: 0 24px 48px -16px rgba(15, 41, 24, 0.25);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .product-card::before {
+    content: '';
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 32%;
+    height: 24%;
+    background: var(--green-dark);
+    border-radius: 4px 4px 10px 10px;
+  }
+  .product-label-brand {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.4em;
+    font-size: 10px;
+    color: var(--green-dark);
+    opacity: 0.8;
+    margin-bottom: 10px;
+  }
+  .product-label-name {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+    font-size: 15px;
+    color: var(--ink);
+    text-align: center;
+    line-height: 1.3;
+  }
+  .verify-badge {
+    position: absolute;
+    bottom: 10%;
+    right: 0%;
+    background: var(--green-dark);
+    color: var(--white);
+    padding: 14px 22px;
+    border-radius: 100px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 14px 32px -8px rgba(15, 41, 24, 0.4);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    animation: float 4s ease-in-out infinite;
+  }
+  .verify-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #6FD080;
+    box-shadow: 0 0 10px #6FD080;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  /* Problem section */
+  .problem {
+    padding: 120px 0;
+    background: var(--white);
+  }
+  .section-header {
+    max-width: 760px;
+    margin-bottom: 64px;
+  }
+  .section-header h2 {
+    font-size: clamp(34px, 4.2vw, 54px);
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  .section-header h2 .accent {
+    font-weight: 300;
+    color: var(--green);
+  }
+  .section-header p {
+    font-size: 17px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+  }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .stat {
+    padding: 48px 28px;
+    border-right: 1px solid var(--line);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-number {
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(44px, 4.5vw, 64px);
+    font-weight: 300;
+    color: var(--green-dark);
+    line-height: 1;
+    margin-bottom: 14px;
+    letter-spacing: -0.03em;
+  }
+  .stat-number sup {
+    font-size: 0.4em;
+    color: var(--green-bright);
+    vertical-align: top;
+    margin-left: 2px;
+  }
+  .stat-label {
+    font-size: 14px;
+    color: var(--ink-soft);
+    line-height: 1.5;
+    max-width: 280px;
+  }
+
+  /* How it works */
+  .how {
+    padding: 120px 0;
+    background: var(--bg);
+  }
+  .how-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-top: 64px;
+  }
+  .step-card {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 40px 32px;
+    transition: all 0.3s;
+  }
+  .step-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -16px rgba(15, 41, 24, 0.12);
+    border-color: var(--green-soft);
+  }
+  .step-num {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: var(--green-bright);
+    margin-bottom: 24px;
+  }
+  .step-icon {
+    width: 56px;
+    height: 56px;
+    margin-bottom: 24px;
+    color: var(--green);
+    background: var(--green-soft);
+    border-radius: 16px;
+    padding: 14px;
+  }
+  .step-card h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  .step-card p {
+    color: var(--ink-soft);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* CTA banner */
+  .cta-banner {
+    padding: 120px 0;
+    background: var(--green-dark);
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-banner::before {
+    content: '';
+    position: absolute;
+    top: -150px;
+    right: -150px;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--green) 0%, transparent 70%);
+    opacity: 0.5;
+  }
+  .cta-inner {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .cta-inner .eyebrow {
+    color: var(--sage);
+    justify-content: center;
+  }
+  .cta-inner .eyebrow::before {
+    background: var(--sage);
+  }
+  .cta-inner h2 {
+    font-size: clamp(36px, 4.5vw, 58px);
+    color: var(--white);
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+  .cta-inner h2 .accent {
+    color: var(--sage);
+    font-weight: 300;
+  }
+  .cta-inner p {
+    font-size: 17px;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 40px;
+    line-height: 1.6;
+  }
+  .cta-buttons {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 60px; }
+    .hero-visual { max-width: 380px; margin: 0 auto; }
+    .stat-grid { grid-template-columns: 1fr; }
+    .stat { border-right: none; border-bottom: 1px solid var(--line); }
+    .stat:last-child { border-bottom: none; }
+    .how-grid { grid-template-columns: 1fr; }
+    .hero { padding: 130px 0 60px; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="logo">VRAI<span class="logo-dot"></span></a>
+    <div class="nav-links">
+      <a href="#how">How it works</a>
+      <a href="verify.html">Verify a product</a>
+      <a href="brand.html" class="btn">For brands</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow fade-up in">India · Beauty Authentication Platform</div>
+        <h1 class="fade-up in delay-1">
+          Real beauty.
+          <span class="accent">Verified.</span>
+        </h1>
+        <p class="hero-sub fade-up in delay-2">
+          India's first beauty product authentication platform. Built for D2C brands that refuse to let counterfeits define their reputation.
+        </p>
+        <div class="hero-cta fade-up in delay-3">
+          <a href="brand.html" class="btn btn-lg">Register your brand</a>
+          <a href="verify.html" class="btn btn-outline btn-lg">Verify a product</a>
+        </div>
+        <div class="hero-trust fade-up in delay-3">
+          <span class="trust-dot"></span>
+          <span>Onboarding 10 founding brands · Free for first year</span>
+        </div>
+      </div>
+
+      <div class="hero-visual fade-up in delay-2">
+        <div class="leaf-bg">
+          <div class="product-card">
+            <div class="product-label-brand">VRAI</div>
+            <div class="product-label-name">Vitamin C<br>Serum</div>
+          </div>
+          <div class="verify-badge">
+            <span class="verify-dot"></span>
+            <span>Verified Authentic</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem" id="problem">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="eyebrow">The Reality</div>
+      <h2>Your 1-star reviews are from <span class="accent">fake product buyers.</span></h2>
+      <p>Counterfeits flood Amazon, Meesho, and Flipkart. Customers buy fakes, get reactions, and blame your brand. You're losing reputation you never earned a chance to build.</p>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat fade-up">
+        <div class="stat-number">₹1L<sup>Cr+</sup></div>
+        <div class="stat-label">India's annual counterfeit market across categories</div>
+      </div>
+      <div class="stat fade-up delay-1">
+        <div class="stat-number">38<sup>%</sup></div>
+        <div class="stat-label">of beauty complaints traced back to counterfeit versions</div>
+      </div>
+      <div class="stat fade-up delay-2">
+        <div class="stat-number">0</div>
+        <div class="stat-label">tools that let consumers verify authenticity before they buy</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="how" id="how">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="eyebrow">How VRAI Works</div>
+      <h2>Three steps to <span class="accent">protect your brand.</span></h2>
+      <p>Every product gets a digital identity. Brands register. Consumers verify. Trust gets built at scale.</p>
+    </div>
+
+    <div class="how-grid">
+      <div class="step-card fade-up">
+        <div class="step-num">STEP 01</div>
+        <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M12 3 L21 7.5 V16.5 L12 21 L3 16.5 V7.5 Z"/>
+          <path d="M3 7.5 L12 12 L21 7.5"/>
+          <path d="M12 12 V21"/>
+        </svg>
+        <h3>Brands register products</h3>
+        <p>Upload SKUs, batch codes, and authentic packaging markers. Each product gets a unique VRAI digital signature and QR code.</p>
+      </div>
+
+      <div class="step-card fade-up delay-1">
+        <div class="step-num">STEP 02</div>
+        <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="3" y="3" width="7" height="7" rx="1"/>
+          <rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/>
+          <path d="M14 14 H17 V17 H14 Z M20 14 V17 M14 20 H17 M20 20"/>
+        </svg>
+        <h3>Customers scan to verify</h3>
+        <p>One tap. Scan the QR code or upload a product photo. AI cross-checks against the registered database in seconds.</p>
+      </div>
+
+      <div class="step-card fade-up delay-2">
+        <div class="step-num">STEP 03</div>
+        <svg class="step-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M5 12 L10 17 L19 8"/>
+        </svg>
+        <h3>Trust gets built</h3>
+        <p>Brands get a real-time dashboard with scan analytics and geo-intel on where fakes appear. Consumers buy with confidence.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-banner" id="cta">
+  <div class="container">
+    <div class="cta-inner">
+      <div class="eyebrow fade-up">For Founders</div>
+      <h2 class="fade-up delay-1">
+        Be one of the first <span class="accent">10 brands</span> we onboard.
+      </h2>
+      <p class="fade-up delay-2">Free onboarding. Founding partner pricing locked for 12 months. Direct line to our team.</p>
+      <div class="cta-buttons fade-up delay-3">
+        <a href="brand.html" class="btn btn-white btn-lg">Get started — free</a>
+        <a href="verify.html" class="btn btn-outline btn-lg" style="color: var(--white); border-color: var(--white);">Try the consumer flow</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-inner">
+    <div class="logo">VRAI<span class="logo-dot"></span></div>
+    <div class="footer-text">© 2026 VRAI · Built by Yuvaan Technologies · Made in India</div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
